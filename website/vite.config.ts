@@ -7,7 +7,7 @@ export default defineConfig({
     // three.js is most of the home page bundle; one chunk is fine.
     chunkSizeWarningLimit: 900,
     rollupOptions: {
-      input: { main: resolve(__dirname, 'index.html'), team: resolve(__dirname, 'team.html') },
+      input: { rig: resolve(__dirname, 'rig.html'), main: resolve(__dirname, 'index.html'), team: resolve(__dirname, 'team.html') },
     },
   },
 })

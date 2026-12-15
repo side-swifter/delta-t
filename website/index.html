@@ -1,400 +1,50 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Delta-T · Hybrid air and liquid cooling that knows the dew point</title>
-    <meta name="description" content="Delta-T is a test server rack cooled by fans and a liquid loop. Its controller picks the split that uses the least power, keeping chips under 70 °C and coolant above the dew point." />
-    <link rel="canonical" href="https://thechangeintemperature.tech/" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#EEEDE9" />
-    <meta name="author" content="Delta-T" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Explore Delta-T’s experimental hybrid server cooling rig, fan power and dew point model."><link rel=canonical href="https://thechangeintemperature.tech/"><title>Delta–T · Hybrid cooling research</title><link rel=icon href=/study/logo.webp>
+<style>
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{font:500 17px/1.25 Arial,Helvetica,sans-serif;background:#f6f7f6;color:#191c1f;letter-spacing:-.035em;--g:4vw}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}header,footer,nav,figcaption,.row,label{display:flex;align-items:center;justify-content:space-between;gap:2vw}header,footer{padding:22px var(--g)}header img{width:50px;filter:brightness(.15)}nav{gap:3vw}header a:first-child{display:flex;align-items:center;gap:12px}main>div,article{padding:7vw var(--g);display:grid;grid-template-columns:58% 38%;justify-content:space-between;align-items:end}main>div{padding:5vw var(--g) 4vw}h1,h2{font-weight:500;letter-spacing:-.087em;line-height:.92}h1{font-size:18vw;margin-left:-1.2vw}h2{font-size:10vw}p{font-size:clamp(22px,2.35vw,50px);letter-spacing:-.045em;line-height:1.08}main>div p{max-width:19em;padding-bottom:.9vw}figure{height:135vh;background:#101416;color:white}section{position:sticky;top:0;height:100svh;overflow:hidden}section img,section:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}section:after{content:'';background:linear-gradient(#0006,transparent 38%,#000b)}figcaption,section h2,section p{position:absolute;z-index:1;left:var(--g);right:var(--g)}figcaption{top:30px;font-size:15px}section h2{bottom:6%;font-size:16vw}section p{left:60%;bottom:8%;max-width:18em}article{align-items:start}small{display:block;font-size:16px;letter-spacing:-.02em;line-height:1.4;margin-top:24px;max-width:38em}#air{background:#c6d2db;align-items:center}svg{width:78%;display:block;margin:0 auto}#wheel{transform-origin:center;animation:spin 3s infinite linear}@keyframes spin{to{transform:rotate(360deg)}}label{margin-top:32px}input{width:100%;accent-color:currentColor;cursor:ew-resize;margin:15px 0;height:22px}output{font-variant-numeric:tabular-nums}#water{background:#171b1e;color:#edf1f3}#water h2{color:#c6d2db;margin:3vw 0;font-size:12vw}#water p{max-width:17em}#water small{color:#bdcad4}.row{border-top:1px solid #ffffff55;padding:16px 0}footer{padding-block:46px}button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:none;padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:740px){body{--g:6vw;font-size:15px}header span{display:none}nav{gap:5vw}header img{width:38px}main>div,article{display:block;padding-block:14vw}main>div{padding-block:11vw 9vw}h1{font-size:26vw;margin-bottom:7vw}h2{font-size:17vw;margin-bottom:7vw}section p{left:var(--g);bottom:7%}section h2{font-size:26vw;bottom:max(32%,155px);margin:0}figcaption{font-size:13px}svg{margin-bottom:10vw}#water h2{font-size:24vw}#water p{margin-bottom:12vw}small{font-size:15px}figure{height:110svh}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){#wheel{animation:none}figure{height:100svh}}
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Delta-T" />
-    <meta property="og:title" content="Delta-T · Hybrid air and liquid cooling that knows the dew point" />
-    <meta property="og:description" content="Delta-T is a test server rack cooled by fans and a liquid loop. Its controller picks the split that uses the least power, keeping chips under 70 °C and coolant above the dew point." />
-    <meta property="og:url" content="https://thechangeintemperature.tech/" />
-    <meta property="og:image" content="https://thechangeintemperature.tech/og.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Delta-T test rack: four server nodes cooled by a fan wall and a liquid loop." />
-    <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Delta-T · Hybrid air and liquid cooling that knows the dew point" />
-    <meta name="twitter:description" content="Delta-T is a test server rack cooled by fans and a liquid loop. Its controller picks the split that uses the least power, keeping chips under 70 °C and coolant above the dew point." />
-    <meta name="twitter:image" content="https://thechangeintemperature.tech/og.jpg" />
-
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thechangeintemperature.tech/#org",
-      "name": "Delta-T",
-      "url": "https://thechangeintemperature.tech/",
-      "logo": "https://thechangeintemperature.tech/icon-512.png",
-      "description": "A high school research team building a hybrid air and liquid cooled server rack with a dew-point-aware controller."
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thechangeintemperature.tech/#site",
-      "url": "https://thechangeintemperature.tech/",
-      "name": "Delta-T",
-      "publisher": {
-        "@id": "https://thechangeintemperature.tech/#org"
-      },
-      "inLanguage": "en"
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Isn't this just a thermostat?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A thermostat holds one temperature. Delta-T chooses between two cooling systems with different costs, under two limits that move: chip temperature and the dew point."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much energy does it save?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We don't know yet, and we won't guess. It gets measured on the rig, for the same workload at equal safety, against a properly tuned standard controller."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why not reinforcement learning?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It would be harder to trust. A fitted physical model and a small search over fan and pump settings is fast, explainable and easy to check against the limits."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What if the controller fails?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Thermal fuses and a leak sensor on a hardware relay cut power without asking the software. The controller is never the last line of defense."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Who is it for?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Operators of older air-cooled data centers adding liquid cooling for AI hardware, who have to run both systems in the same room."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where does the load come from?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A 45-minute recording from our own server, replayed through the heaters watt for watt, so every test run does the same work."
-          }
-        }
-      ]
-    }
-  ]
+.intro{grid-template-columns:32% 65%}.intro p,.end p{font-size:clamp(30px,4vw,72px)}
+main .fan,main .liquid{position:relative;display:block;padding:0;overflow:hidden}
+.fan{color:white;background:#15181b;height:86svh}.fan img,.detail img{width:100%;height:100%;object-fit:cover;display:block}
+.fan h2{position:absolute;bottom:5%;right:var(--g);font-size:21vw;text-shadow:0 3px 80px #0009}
+.fan span,.detail span{position:absolute;top:30px;left:var(--g);font-size:15px;color:white;text-shadow:0 1px 5px black}
+.power h2{font-size:15vw;margin:0 0 1vw -1vw}.power{align-items:center}
+main .liquid{display:grid;grid-template-columns:52% 48%;gap:0;align-items:stretch}.detail{position:relative;min-height:740px}.detail img{position:absolute;filter:brightness(.74)}.detail:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 28%,#080f16ef)}
+.detail span{z-index:1}.copy{padding:6vw var(--g)}#water .copy h2{font-size:10vw;margin:0 0 4vw}.reading{position:absolute;left:var(--g);bottom:5vw;width:44%}#water .reading h2{margin:1vw 0 2vw}.end{background:#c6d2db;grid-template-columns:30% 64%;align-items:center}.end img{width:70%;filter:brightness(.16)}
+@media(max-width:740px){.intro div{margin-bottom:32px}.fan{height:62svh}.fan img{object-position:30% center}.fan h2{font-size:40vw}.power h2{font-size:24vw}.power>div+div{margin-top:42px}main .liquid{display:flex;flex-direction:column}.detail{min-height:40svh}.copy{padding:10vw var(--g) 0}#water .copy h2{font-size:20vw}#water p{margin:0}.reading{position:static;width:100%;padding:12vw var(--g)}.end img{width:20%;margin-bottom:30px}}
+nav{gap:clamp(12px,2vw,42px)}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+main aside .fan,main aside .liquid{position:sticky;top:0}
+main aside .fan{height:100svh}
+.detail{min-height:100svh}.detail video{filter:brightness(.78)}
+.loop{background:#171b1e}
+@media(min-width:741px){.copy{padding-block:clamp(34px,5vh,90px)}#water .copy h2{margin-bottom:3vh}}
+@media(max-width:740px){main aside .liquid{position:relative}.detail{min-height:47svh}.fan video{object-position:30% center}nav{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){
+html.motion figure,html.motion #air{height:210svh}
+html.motion .loop{padding-bottom:80svh}
+.motion h1{animation:arrive 1s cubic-bezier(.2,.75,.18,1)}
+.motion main>div:first-child p{animation:arrive .9s .16s both}
+@keyframes arrive{from{clip-path:inset(100% 0 0);transform:translateY(32px)}to{clip-path:inset(0);transform:none}}
+@media(max-width:740px),(max-height:690px){html.motion .loop{padding:0}main aside .liquid{position:relative}}
 }
-    </script>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-
-    <header class="nav" data-nav>
-      <div class="nav__inner">
-        <a class="nav__brand" href="#top" aria-label="Delta-T home"><span class="nav__mark" data-logo></span><span class="nav__name">Hybrid cooling research</span></a>
-        <nav class="nav__links" aria-label="Sections">
-          <a href="#rig">Rig</a>
-          <a href="#calculator">Try it</a>
-          <a href="#parts">Parts</a>
-          <a href="#progress">Progress</a>
-          <a href="#faq">Questions</a>
-          <a href="team.html">Team</a>
-        </nav>
-        <a class="nav__cta" href="#progress">Follow the build <span aria-hidden="true">→</span></a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-          <span class="nav__toggle-label">Menu</span>
-        </button>
-      </div>
-      <div class="menu" id="menu" hidden data-menu>
-        <a href="#rig">Rig</a>
-        <a href="#calculator">Try it</a>
-        <a href="#parts">Parts</a>
-        <a href="#progress">Progress</a>
-        <a href="#faq">Questions</a>
-        <a href="team.html">Team</a>
-      </div>
-    </header>
-
-    <main id="main">
-      <!-- The rig stays on screen while the chapters scroll past it -->
-      <section class="story" id="top" data-story>
-        <div class="stage" data-stage>
-          <canvas class="stage__canvas" data-canvas aria-hidden="true"></canvas>
-          <div class="stage__tags" data-tags aria-hidden="true"></div>
-          <div class="stage__fallback" data-fallback hidden>
-            <span data-logo></span>
-            <p>The 3D rig needs WebGL, which this browser has turned off.</p>
-          </div>
-
-          <aside class="readout" aria-label="Simulated rig readout">
-            <div class="readout__cell readout__chapter">
-              <span class="label">Chapter <b data-ch-num>00</b>/04</span>
-              <span class="readout__name" data-ch-name>Overview</span>
-            </div>
-            <div class="readout__cell">
-              <span class="label">Load</span>
-              <span class="readout__val"><b data-r="cpu">--</b>%</span>
-            </div>
-            <div class="readout__cell readout__split">
-              <span class="label">Air <b data-r="air">--</b>% · Liquid <b data-r="liq">--</b>%</span>
-              <span class="bar" aria-hidden="true"><i class="bar__air" data-r="airbar"></i><i class="bar__liq" data-r="liqbar"></i></span>
-            </div>
-            <div class="readout__cell">
-              <span class="label">Chip</span>
-              <span class="readout__val"><b data-r="chip">--</b>°C</span>
-            </div>
-            <div class="readout__cell">
-              <span class="label">Coolant</span>
-              <span class="readout__val"><b data-r="cool">--</b>°C</span>
-            </div>
-            <div class="readout__cell">
-              <span class="label">Dew point</span>
-              <span class="readout__val"><b data-r="dew">--</b>°C</span>
-            </div>
-            <div class="readout__cell readout__src">
-              <span class="label"><i class="live" aria-hidden="true"></i>Simulated · <span data-r="clock">00:00</span></span>
-              <span class="readout__note">Real server trace at 20×, through a simple model</span>
-            </div>
-          </aside>
-          <div class="panel" data-panel>
-            <span class="panel__count" data-panel-count aria-hidden="true">Scroll</span>
-          </div>
-        </div>
-
-        <div class="steps">
-          <article class="step step--hero">
-            <div class="frame">
-              <div class="step__copy">
-                <dl class="meta">
-                  <div><dt>Project</dt><dd>Hybrid air and liquid cooling</dd></div>
-                  <div><dt>Status</dt><dd>Building the rig</dd></div>
-                  <div><dt>Entry</dt><dd>Conrad Challenge 2026–27</dd></div>
-                </dl>
-                <h1 class="display">Cooling that knows the dew point.</h1>
-                <p class="lede">
-                  A test rack cooled by fans and a liquid loop, and a controller that decides every second how much
-                  heat each one carries. It picks the split that uses the least power, keeping chips under 70&nbsp;°C
-                  and the coolant above the dew point.
-                </p>
-                <div class="ctas">
-                  <a class="btn" href="#calculator">Try the dew point math <span aria-hidden="true">→</span></a>
-                  <a class="link" href="#rig">How it works</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="step" id="rig">
-            <div class="frame">
-              <div class="step__copy">
-                <p class="label">Heat</p>
-                <h2 class="title">Four heaters replay a real server.</h2>
-                <p>
-                  Cartridge heaters in machined aluminum blocks follow a 45-minute load recording from our own server,
-                  watt for watt. Every run sees the same work, so the only thing that changes is how it gets cooled.
-                </p>
-                <p>The lower two nodes are air-cooled. The upper two carry cold plates, like a hall halfway through a liquid retrofit.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="step">
-            <div class="frame">
-              <div class="step__copy">
-                <p class="label">Air</p>
-                <h2 class="title">Fans are cheap to fit and expensive to run.</h2>
-                <p>
-                  Fan power rises with roughly the cube of fan speed. Slow the fans by a fifth and they draw about half
-                  the power. Every watt the liquid loop can safely take lets the fans slow down.
-                </p>
-                <p class="eq">P<sub>fan</sub> ∝ N³ &nbsp;&nbsp; 0.8³ = 0.51</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="step">
-            <div class="frame">
-              <div class="step__copy">
-                <p class="label">Liquid</p>
-                <h2 class="title">Colder coolant works better, until water forms on the board.</h2>
-                <p>
-                  A Peltier stage chills the coolant below room temperature. Push it below the dew point of the room air
-                  and water beads on the cold plates, right above live electronics.
-                </p>
-                <p>The coldest safe coolant is the dew point plus 2&nbsp;°C, and it moves with the weather.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="step">
-            <div class="frame">
-              <div class="step__copy">
-                <p class="label">Control</p>
-                <h2 class="title">Every second, it picks the cheapest safe split.</h2>
-                <ol class="layers">
-                  <li><span>Log</span>Chip, coolant, air, humidity, flow and power, once a second.</li>
-                  <li><span>Model</span>Each node's heat flow, fitted to the logs and checked on unseen data.</li>
-                  <li><span>Forecast</span>Server load 30 to 120 seconds ahead.</li>
-                  <li><span>Search</span>Fan and pump settings for the lowest power that keeps every limit.</li>
-                </ol>
-                <p class="note">Runs offline on a Raspberry Pi 5 and an ESP32-S3. No cloud and no reinforcement learning.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Below the rig the page turns dark and plain, like the footer -->
-      <div class="after">
-        <section class="block" id="calculator">
-          <div class="frame">
-            <div class="block__top"><p class="label">Try it</p><p class="label">Dew point, Magnus formula</p></div>
-            <div class="sentence" data-dew>
-              <p>
-                In a room at
-                <span class="num-input"><button type="button" data-step="t,-1" aria-label="Colder">−</button><input id="dew-temp" type="number" min="10" max="45" step="0.5" value="24" inputmode="decimal" aria-label="Room temperature in °C" /><span class="unit">°C</span><button type="button" data-step="t,1" aria-label="Warmer">+</button></span>
-                with
-                <span class="num-input"><button type="button" data-step="rh,-5" aria-label="Drier">−</button><input id="dew-rh" type="number" min="5" max="95" step="1" value="55" inputmode="numeric" aria-label="Relative humidity in %" /><span class="unit">%</span><button type="button" data-step="rh,5" aria-label="More humid">+</button></span>
-                humidity, water condenses below <span class="out" data-o="dew">--</span>.
-                So the coolant can't go under <span class="out out--blue" data-o="floor">--</span>,
-                and the liquid loop carries about <span class="out" data-o="liq">--</span> of the heat.
-              </p>
-            </div>
-            <div class="scale" aria-hidden="true">
-              <div class="scale__track">
-                <div class="scale__wet" data-o="unsafe"></div>
-                <span class="scale__mark scale__mark--floor" data-o="mfloor"><em>Coolant floor</em></span>
-                <span class="scale__mark scale__mark--room" data-o="mroom"><em>Room</em></span>
-              </div>
-              <div class="scale__ticks"><span>0 °C</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
-            </div>
-            <p class="block__foot">
-              Try <button type="button" class="inline" data-preset="38,12">Phoenix in June</button>,
-              <button type="button" class="inline" data-preset="24,55">a typical hall</button> or
-              <button type="button" class="inline" data-preset="30,75">Virginia in July</button>.
-              The liquid share is an illustrative curve, not a rig measurement.
-            </p>
-          </div>
-        </section>
-
-        <section class="block" id="parts">
-          <div class="frame">
-            <div class="block__top"><p class="label">What's in the rack</p><p class="label">About $455 to $500 in parts</p></div>
-            <h2 class="statement">Built like a real retrofit: fans for everything, liquid on half the nodes, and a sealed box so we can set the humidity.</h2>
-            <div class="cols">
-              <div class="col"><p class="label">Heat</p><p>Four CNC aluminum blocks</p><p>Cartridge heaters</p><p>Replay recorded server load</p></div>
-              <div class="col"><p class="label">Air</p><p>PWM fan wall</p><p>Finned sinks on the lower nodes</p><p>Radiator fans on the roof</p></div>
-              <div class="col"><p class="label">Liquid</p><p>PWM DDC pump</p><p>Aluminum cold plates and radiator</p><p>Inhibited coolant</p></div>
-              <div class="col"><p class="label">Chiller</p><p>Two TEC1-12706 Peltier modules</p><p>Pulls coolant below room temperature</p></div>
-              <div class="col"><p class="label">Sensing</p><p>SHT31 for the dew point</p><p>DS18B20 on every node</p><p>INA219 power monitors</p></div>
-              <div class="col"><p class="label">Control</p><p>ESP32-S3 for PWM and sensors</p><p>Raspberry Pi 5 for the model</p><p>Logs everything at 1 Hz</p></div>
-              <div class="col"><p class="label">Safety</p><p>KSD301 thermal fuses</p><p>Leak sensor on a hardware relay</p><p>24-hour dry leak test first</p></div>
-              <div class="col"><p class="label">Limits</p><p>Chips under 70 °C</p><p>Coolant at least 2 °C above the dew point</p></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="block" id="progress">
-          <div class="frame">
-            <div class="block__top"><p class="label">Progress</p><p class="label">Updated Oct 14, 2026</p></div>
-            <h2 class="statement">Rig build, week <span data-week>3</span> of 8. The energy number comes from the rig, not before.</h2>
-
-            <div class="track" aria-hidden="true">
-              <div class="track__bar"><i data-track-fill></i></div>
-              <span class="track__tick" style="left: 0%"><em>Sep 28<br />Build starts</em></span>
-              <span class="track__tick" style="left: 52.9%"><em>Nov 22<br />Head-to-head runs done</em></span>
-              <span class="track__tick track__tick--end" style="left: 100%"><em>Jan 10<br />Conrad Innovation stage</em></span>
-              <span class="track__now" data-track-now><em>Today</em></span>
-            </div>
-
-            <div class="cols cols--2">
-              <div class="col">
-                <p class="label">Done</p>
-                <p><time>Sep 28</time>Eight-week rig plan starts</p>
-                <p><time>Oct 4</time>246,934,820 rows of Alibaba cluster data scanned for load samples</p>
-                <p><time>Oct 10</time>First hour on hardware: 3,601 rows at 1 Hz, zero gaps</p>
-                <p><time>Oct 10</time>2,700 s of real server load recorded. It drives the rig above</p>
-              </div>
-              <div class="col">
-                <p class="label">Next</p>
-                <p><time>Now</time>Cold plate water test and a 24-hour dry leak test</p>
-                <p><time>Nov 22</time>Our controller against a tuned baseline: humidity sweeps, load spikes, condensation safety</p>
-                <p><time>Jan 10</time>Four-rack CFD model, then a fast surrogate for judges to try live</p>
-                <p class="result"><time>Result</time>Cooling energy saved at equal safety: <b>measuring now</b></p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="block" id="faq">
-          <div class="frame">
-            <div class="block__top"><p class="label">Questions</p><p class="label">The ones judges ask</p></div>
-            <div class="qa">
-              <div><h3>Isn't this just a thermostat?</h3><p>A thermostat holds one temperature. Delta-T chooses between two cooling systems with different costs, under two limits that move: chip temperature and the dew point.</p></div>
-              <div><h3>How much energy does it save?</h3><p>We don't know yet, and we won't guess. It gets measured on the rig, for the same workload at equal safety, against a properly tuned standard controller.</p></div>
-              <div><h3>Why not reinforcement learning?</h3><p>It would be harder to trust. A fitted physical model and a small search over fan and pump settings is fast, explainable and easy to check against the limits.</p></div>
-              <div><h3>What if the controller fails?</h3><p>Thermal fuses and a leak sensor on a hardware relay cut power without asking the software. The controller is never the last line of defense.</p></div>
-              <div><h3>Who is it for?</h3><p>Operators of older air-cooled data centers adding liquid cooling for AI hardware, who have to run both systems in the same room.</p></div>
-              <div><h3>Where does the load come from?</h3><p>A 45-minute recording from our own server, replayed through the heaters watt for watt, so every test run does the same work.</p></div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <footer class="foot">
-      <div class="frame">
-        <p class="foot__big">The difference is the temperature. <span>We're measuring it.</span></p>
-        <div class="foot__grid">
-          <div class="foot__mark" data-logo></div>
-          <nav class="foot__col" aria-label="Site">
-            <p class="label">Site</p>
-            <a href="#rig">The rig</a>
-            <a href="#calculator">Try it</a>
-            <a href="#parts">Parts</a>
-            <a href="#progress">Progress</a>
-          </nav>
-          <nav class="foot__col" aria-label="Team">
-            <p class="label">Team</p>
-            <a href="team.html">Akshayraj Sanjai</a>
-            <a href="team.html">Eswar Praneeth Pendeyala</a>
-            <a href="team.html">Shantanu Modak</a>
-          </nav>
-          <div class="foot__col">
-            <p class="label">Entry</p>
-            <p>Conrad Challenge 2026–27</p>
-            <p>High school STEM research and entrepreneurship team</p>
-          </div>
-        </div>
-        <div class="foot__base">
-          <span>© 2026 Delta-T</span>
-          <a href="#top">Back to top ↑</a>
-        </div>
-      </div>
-    </footer>
-
-    <script type="module" src="/src/main.ts"></script>
-  </body>
-</html>
+@media(max-width:740px){main .fan h2{bottom:8%}}
+</style>
+<header id=top><a href="#top"><img src=/study/logo.webp alt="Delta-T"><span>Hybrid cooling research</span></a><nav><a href="team.html">Team</a><a href="#air">Air</a><a href="#water">Liquid</a><a href="rig.html">Explore rig ↗</a></nav></header>
+<main><div><h1>Delta–T</h1><p>How little power can we use to cool a server rack with air and liquid?</p></div>
+<figure><section><video playsinline muted preload="none" poster="/study/plate.webp" data-src="/study/plate.mp4" aria-label="Two hoses joined to a silver plate over parallel aluminum fins"></video><figcaption><span>01 &nbsp; / &nbsp; Cold plate study</span><span>Concept render</span></figcaption><h2>Heat</h2><p>We start with the same 45 minutes of server activity. Then we change how the heat leaves.</p></section></figure>
+<article class=intro><div>Experimental design &nbsp; / &nbsp; Four blocks</div><p>Two aluminum blocks shed heat through fins. Two transfer it to circulating liquid. Both paths cost power.</p></article>
+<aside id=air><div class=fan><video playsinline muted preload="none" poster="/study/air.webp" data-src="/study/air.mp4" aria-label="Curved fan blades above aluminum fins"></video><h2>Air</h2><span>02 &nbsp; / &nbsp; Rotor study · Concept render</span></div></aside>
+<article class=power><div><h2 id=w aria-live=polite></h2>of full fan power</div><div><p>Slow the fan by a fifth and its power draw nearly halves.</p><label for=speed>Fan speed <output id=v></output></label><input id=speed type=range min=30 max=100 value=80><small>Power scales with speed cubed in this model. The pump and chiller still draw power of their own.</small></div></article>
+<aside class=loop id=water><div class=liquid><div class=detail><video playsinline muted preload="none" poster="/study/liquid.webp" data-src="/study/liquid.mp4" aria-label="Machined nickel fitting at the inlet"></video><span>03 &nbsp; / &nbsp; Inlet study · Concept render</span></div><div class=copy><h2>Liquid</h2><p>Cool the metal below the dew point and water can form on the hardware.</p><label for=temp>Room temperature <output id=t></output></label><input id=temp type=range min=16 max=36 value=24><label for=rh>Relative humidity <output id=h></output></label><input id=rh type=range min=15 max=95 value=60><small>Water starts to condense at <output id=dew></output>. Our model adds 2°C of clearance and respects the chiller’s 12°C minimum.</small><br><button id=reset>Reset conditions</button></div><div class=reading>Minimum coolant temperature<h2 id=floor aria-live=polite></h2><p id=why></p></div></div></aside>
+<article class=end><img src=/study/logo.webp alt="Delta-T"><div><p>Can the extra power spent pumping and chilling water be offset by slowing the fans?</p><small>That’s what the rig is being built to test. These interactive estimates are model outputs. Measurements will follow.</small><br><a href="https://github.com/side-swifter/delta-t">Explore the experiment ↗</a></div></article></main>
+<footer><a href="rig.html">Explore rig ↗</a><a href="#top">Back to top ↑</a></footer>
+<script>
+if (/^#(rig|calculator|parts|progress|faq)$/.test(location.hash)) location.replace("rig.html"+location.hash);
+const $=id=>document.getElementById(id),val=id=>+$ (id).value,put=(id,x)=>$(id).textContent=x;
+function update(){
+let a=val('temp'),b=val('rh'),r=val('speed'),g=Math.log(b/100)+17.62*a/(243.12+a),d=243.12*g/(17.62-g);
+put('v',r+'%');put('w',((r/100)**3*100).toFixed(1)+'%');put('t',a+'°C');put('h',b+'%');put('dew',d.toFixed(1)+'°C');put('floor',Math.max(12,d+2).toFixed(1)+'°C');put('why',d+2>12?'Humidity sets the limit. Drier air would let us run colder.':'The chiller sets the limit. Drier air won’t lower it further.')}
+document.oninput=update;$('reset').onclick=()=>{$('temp').value=24;$('rh').value=60;update()};update()
+</script><script defer src="/study/motion.js"></script></html>
