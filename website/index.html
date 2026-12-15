@@ -30,6 +30,31 @@ main aside .liquid{position:relative}
 @media(max-width:740px),(max-height:690px){html.motion .loop{padding:0}main aside .liquid{position:relative}}
 }
 @media(max-width:740px){main .fan h2{bottom:8%}}
+@media(max-width:740px), (max-height:500px) and (orientation:landscape){
+ header{padding-block:10px}
+ nav a,header a,footer a,button{min-height:44px;display:inline-flex;align-items:center}
+ nav{gap:clamp(10px,3.4vw,20px);font-size:clamp(13px,3.6vw,16px);white-space:nowrap}
+ input[type=range]{height:44px;margin:0;touch-action:pan-y}
+ main aside .fan,section{height:82svh}
+ html.motion figure,html.motion #air{height:125svh}
+ figure,#air{height:82svh}
+ section video{object-position:42% center}
+ section p{font-size:clamp(18px,5.1vw,23px);max-width:24em}
+ section h2{bottom:max(32%,142px)}
+ .fan video{object-position:33% center}
+ .detail{min-height:0;aspect-ratio:4/3;width:100%}
+ .reading{padding-block:6vw 12vw}
+ #water .reading h2{margin-block:5vw}
+ figcaption,.fan span,.detail span{top:20px;font-size:12px}
+ footer{padding-block:20px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ section h2{font-size:14vw;bottom:8%;margin:0}
+ section p{left:49%;bottom:8%;font-size:17px}
+ .fan h2{font-size:18vw;margin:0}
+ header span{display:none}
+}
+@media(prefers-reduced-motion:reduce){section,main aside .fan{position:relative}}
 </style>
 <header id=top><a href="#top"><img src=/study/logo.webp alt="Delta-T"><span>Hybrid cooling research</span></a><nav><a href="team.html">Team</a><a href="#air">Air</a><a href="#water">Liquid</a><a href="rig.html">Explore rig ↗</a></nav></header>
 <main><div><h1>Delta–T</h1><p>How little power can we use to cool a server rack with air and liquid?</p></div>
