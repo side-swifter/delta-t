@@ -2,3 +2,4 @@ node_modules/
 dist/
 src/data/trace.json
 .wrangler/
+visual-check/

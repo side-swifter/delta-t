@@ -9,7 +9,11 @@
  const clamp=x=>Math.max(0,Math.min(1,x))
  const span=()=>root.offsetHeight-frame.offsetHeight
  const position=()=>clamp(-root.getBoundingClientRect().top/Math.max(1,span()))
- const duration=89/24
+ // 90 Blender frames at 24 fps. Seek to the middle of a frame so the decoder never
+ // lands on the frame before, and skip seeks that would show the same frame again.
+ const FPS=24,LAST=89
+ const frameAt=t=>Math.round(clamp(t)*LAST)
+ const shown=()=>Math.min(LAST,Math.floor(v.currentTime*FPS+1e-3))
  let goal=0,running=false,id=0,queued=false
  function load(){
    if(!v.hasAttribute('src')){v.preload='auto';v.src=v.dataset.src}
@@ -25,7 +29,9 @@
    q('#outro').style.transform=reduce.matches?'none':'translateY('+((1-b)*45)+'px)'
  }
  function sync(){
-   if(!running&&!v.seeking&&v.readyState>=1&&Math.abs(v.currentTime-goal*duration)>.017)v.currentTime=goal*duration
+   if(running||v.seeking||v.readyState<1)return
+   const n=frameAt(goal)
+   if(n!==shown()||v.currentTime>=v.duration)v.currentTime=(n+.5)/FPS
  }
  function manual(){
    queued=false
@@ -47,12 +53,12 @@
  }
  function tick(){
    if(!running)return
-   place(clamp(v.currentTime/duration));id=requestAnimationFrame(tick)
+   place(clamp((v.currentTime*FPS-.5)/LAST));id=requestAnimationFrame(tick)
  }
  play.onclick=async()=>{
    if(running)return stop()
    load()
-   if(goal>.985){v.currentTime=0;goal=0}
+   if(frameAt(goal)>=LAST){v.currentTime=.5/FPS;goal=0}
    running=true;play.classList.add('running');play.textContent='Pause'
    v.playbackRate=.65
    try{await v.play();tick()}catch{stop()}
