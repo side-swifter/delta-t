@@ -7,7 +7,7 @@
     <meta name="description" content="The three high school students behind Delta-T, a hybrid air and liquid cooled test rack with a dew-point-aware controller, entering the Conrad Challenge 2026–27." />
     <link rel="canonical" href="https://thechangeintemperature.tech/team" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#EEEDE9" />
+    <meta name="theme-color" content="#101418" />
     <meta name="author" content="Delta-T" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -70,7 +70,8 @@
         {
           "@type": "Person",
           "name": "Shantanu Modak",
-          "jobTitle": "Team member",
+          "jobTitle": "SimScale and optimization",
+          "image": "https://thechangeintemperature.tech/team/shantanu.webp",
           "memberOf": {
             "@id": "https://thechangeintemperature.tech/#org"
           }
@@ -80,97 +81,65 @@
   ]
 }
     </script>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
+  <style>
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{background:#101418;color:#fafbfc;font:500 16px/1.3 Arial,Helvetica,sans-serif;letter-spacing:-.035em;--g:3.6vw}
+main{min-height:100svh;position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto}
+.scene,.scene:after,.scene>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scene{z-index:-1;overflow:hidden}.scene>*{width:76%;object-position:42% center}.scene:after{content:'';background:linear-gradient(90deg,transparent 12%,#0c111627 29%,#101418e8 53%,#101418 74%),linear-gradient(#090e1599,transparent 27%,transparent 48%,#080e16bd 90%)}
+header,footer,nav,a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:2.6svh var(--g)}header img{width:46px}nav{gap:2.5vw}a{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}a:hover{text-decoration:underline;text-underline-offset:5px}nav span{border-bottom:1px solid}
+section{display:grid;grid-template-columns:45% 55%;padding:0 var(--g);align-items:center}
+h1{align-self:end;font-size:17vw;line-height:.94;font-weight:500;letter-spacing:-.092em;margin:0 0 3svh -.8vw;text-shadow:0 2px 45px #0003}
+article{display:grid;grid-template-columns:min(11vw,16svh) 1fr;align-items:center;gap:2vw;padding:clamp(14px,3svh,40px) 0;border-top:1px solid #d0dce445}
+article:last-child{border-bottom:1px solid #d0dce445}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+h2{font-weight:500;font-size:clamp(24px,3.15vw,70px);letter-spacing:-.059em;line-height:1.02;text-wrap:balance}
+small{display:block;font-size:clamp(13px,1.05vw,22px);color:#b6cadb;letter-spacing:-.012em;margin-bottom:1.1vh}
+p{font-size:clamp(15px,1.24vw,26px);line-height:1.28;max-width:39ch;color:#d7dde0;margin-top:1.4vh}
+footer{font-size:14px;color:#d9e2eb}
+@media(max-width:900px) and (orientation:portrait){section{grid-template-columns:1fr;align-content:end}h1{font-size:min(25vw,15svh);margin-bottom:3vh}.scene{height:48svh}.scene>*{width:100%}.scene:after{background:linear-gradient(#0009,transparent 38%,#101418 95%)}article{grid-template-columns:min(23vw,12.5svh) 1fr;gap:4vw;padding:1.8svh 0}small{margin-bottom:5px;font-size:12px}p{font-size:clamp(14px,3vw,20px);margin-top:7px}h2{font-size:clamp(21px,5.3vw,40px)}header,footer{padding-block:1.3vh;font-size:13px}header img{width:32px}nav{gap:4vw}body{--g:5vw}header a{gap:7px}}
+@media(max-width:600px){header a span{display:none}footer{font-size:12px}}
+@media(max-height:540px) and (orientation:landscape){article{padding:10px 0}h2{font-size:22px}p{font-size:14px}h1{align-self:center}}
+@media(prefers-reduced-motion:reduce){.scene img{transition:none}}
 
-    <header class="nav" data-nav>
-      <div class="nav__inner">
-        <a class="nav__brand" href="./" aria-label="Delta-T home"><span class="nav__mark" data-logo></span><span class="nav__name">Hybrid cooling research</span></a>
-        <nav class="nav__links" aria-label="Sections">
-          <a href="./#heat">Heat</a>
-          <a href="./#air">Air</a>
-          <a href="./#water">Liquid</a>
-          <a href="team.html" aria-current="page">Team</a>
-        </nav>
-        <a class="nav__cta" href="./">Home <span aria-hidden="true">→</span></a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-          <span class="nav__toggle-label">Menu</span>
-        </button>
-      </div>
-      <div class="menu" id="menu" hidden data-menu>
-        <a href="./#heat">Heat</a>
-        <a href="./#air">Air</a>
-        <a href="./#water">Liquid</a>
-        <a href="team.html" aria-current="page">Team</a>
-      </div>
-    </header>
-
-    <main id="main" class="team-page">
-      <section class="team-hero" id="top">
-        <div class="frame">
-          <div class="block__top"><p class="label">Team</p><p class="label">Conrad Challenge 2026–27</p></div>
-          <h1 class="statement statement--ink">Three high school students, one rack, and a number we haven't measured yet.</h1>
-          <p class="team-hero__lede">We're a STEM research and entrepreneurship team. Between us we cover the hardware, the physics, the software and the business case for hybrid cooling.</p>
-        </div>
-      </section>
-
-      <section class="people">
-        <div class="frame">
-          <ul class="people__list">
-            <li class="person">
-              <figure class="person__photo" data-initials="AS"><img src="team/akshayraj.jpg" alt="Portrait of Akshayraj Sanjai" width="344" height="430" loading="lazy" onerror="if (!this.dataset.retry) { this.dataset.retry = 1; this.src = this.src.replace('.jpg', '.png') } else this.remove()" /></figure>
-              <h2 class="person__name">Akshayraj Sanjai</h2>
-              <p class="person__role">Founder · Hardware and build</p>
-              <p class="person__bio">Designs and machines the rig: the heater blocks, the liquid loop and the Peltier stage.</p>
-            </li>
-            <li class="person">
-              <figure class="person__photo" data-initials="EP"><img src="team/praneeth.jpg" alt="Portrait of Eswar Praneeth Pendeyala" width="800" height="1000" loading="lazy" onerror="if (!this.dataset.retry) { this.dataset.retry = 1; this.src = this.src.replace('.jpg', '.png') } else this.remove()" /></figure>
-              <h2 class="person__name">Eswar Praneeth Pendeyala</h2>
-              <p class="person__role">Physics and simulation</p>
-              <p class="person__bio">Owns the thermal model and the simulation plan, from the rig simulator to the four-rack CFD study.</p>
-            </li>
-            <li class="person">
-              <figure class="person__photo" data-initials="SM"></figure>
-              <h2 class="person__name">Shantanu Modak</h2>
-              <p class="person__role">Team member</p>
-              <p class="person__bio">Profile coming soon.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-    </main>
-
-    <footer class="foot">
-      <div class="frame">
-        <p class="foot__big">The difference is the temperature. <span>We're measuring it.</span></p>
-        <div class="foot__grid">
-          <div class="foot__mark" data-logo></div>
-          <nav class="foot__col" aria-label="Site">
-            <p class="label">Site</p>
-            <a href="./#heat">Heat</a>
-            <a href="./#air">Air</a>
-            <a href="./#water">Liquid</a>
-          </nav>
-          <nav class="foot__col" aria-label="Team">
-            <p class="label">Team</p>
-            <a href="team.html">Akshayraj Sanjai</a>
-            <a href="team.html">Eswar Praneeth Pendeyala</a>
-            <a href="team.html">Shantanu Modak</a>
-          </nav>
-          <div class="foot__col">
-            <p class="label">Entry</p>
-            <p>Conrad Challenge 2026–27</p>
-            <p>High school STEM research and entrepreneurship team</p>
-          </div>
-        </div>
-        <div class="foot__base">
-          <span>© 2026 Delta-T</span>
-          <a href="#top">Back to top ↑</a>
-        </div>
-      </div>
-    </footer>
-
-    <script type="module" src="/src/team.ts"></script>
-  </body>
-</html>
+footer{justify-content:flex-end;padding-bottom:max(2.6svh,env(safe-area-inset-bottom))}
+header{padding-top:max(1.5svh,env(safe-area-inset-top))}
+@media(pointer:coarse){nav a,header>a{min-height:44px}nav a{min-width:44px;justify-content:center}}
+@media(max-width:900px) and (orientation:portrait){
+ header{padding-block:max(6px,env(safe-area-inset-top)) 6px;font-size:14px}
+ nav{gap:clamp(8px,3vw,20px)}
+ section{align-content:end;grid-template-rows:1fr auto}
+ h1{margin-bottom:1.8svh;font-size:min(23vw,12svh)}
+ .scene{height:39svh}.scene video{object-position:45% 45%}
+ .scene:after{background:linear-gradient(#02070cc9,transparent 30%,#101418b3 60%,#101418 93%)}
+ article{padding:1.5svh 0;grid-template-columns:min(23vw,12svh) minmax(0,1fr);gap:3.6vw}
+ .portrait{object-position:50% 36%}
+ small{line-height:1.2;margin-bottom:4px}
+ p{line-height:1.23;margin-top:6px;max-width:44ch}
+ h2{font-size:clamp(20px,5.25vw,34px)}
+ footer{padding-block:1.5svh max(12px,env(safe-area-inset-bottom));font-size:12px}
+}
+@media(max-width:390px) and (max-height:740px){
+ article{padding:9px 0;gap:3vw;grid-template-columns:20vw 1fr}
+ small{font-size:11.5px}p{margin-top:4px}h1{font-size:10svh}
+}
+@media(max-height:540px) and (orientation:landscape){
+ header a span{display:none}header,footer{padding-block:4px;font-size:13px}
+ header img{width:32px}section{grid-template-columns:32% 68%}
+ h1{font-size:12vw}article{grid-template-columns:min(9vw,18svh) 1fr;padding:5px 0}
+ h2{font-size:20px}p{font-size:13px;max-width:55ch;margin-top:3px}small{font-size:12px;margin-bottom:3px}
+ .scene:after{background:linear-gradient(90deg,#10141833,#101418ed 40%,#101418 75%)}
+}
+@media(max-width:620px) and (orientation:landscape){section{grid-template-columns:1fr}h1{display:none}.scene{opacity:.2}}
+header,footer,section{padding-left:max(var(--g),env(safe-area-inset-left));padding-right:max(var(--g),env(safe-area-inset-right))}
+.shantanu{position:relative;overflow:hidden}.shantanu img{position:absolute;width:262.5%;max-width:none;height:auto;left:-61.11%;top:-96%}nav a{justify-content:center} @media(max-width:370px){nav{gap:7px}article{padding:6px 0}h2{font-size:19px}p{font-size:13px}}</style></head><body>
+<main><div class="scene" aria-hidden="true"><video muted playsinline poster="/study/heat-poster.webp" preload="none"></video></div>
+<header><a href="/"><img src="/study/logo.webp" alt="Delta-T"><span>Hybrid cooling research</span></a><nav><span aria-current="page">Team</span><a href="/#heat">Heat</a><a href="/#air">Air</a><a href="/#water">Liquid</a></nav></header>
+<section><h1>Team</h1><div>
+<article><img class="portrait" src="/team/akshayraj.jpg" alt="Akshayraj Sanjai"><div><small>Founder · Hardware</small><h2>Akshayraj Sanjai</h2><p>Akshayraj machines the aluminum blocks that stand in for server chips and builds the loop that carries heat away.</p></div></article>
+<article><img class="portrait" src="/team/praneeth.jpg" alt="Eswar Praneeth Pendeyala"><div><small>Physics · Thermal modeling</small><h2>Eswar Praneeth Pendeyala</h2><p>Eswar models how quickly the blocks heat up when server load spikes. Next, he’s taking the model from one rack to four.</p></div></article>
+<article><div class="portrait shantanu"><img src="/team/shantanu.webp" alt="Shantanu Modak"></div><div><small>SimScale · Optimization</small><h2>Shantanu Modak</h2><p>Shantanu compares cooling setups in SimScale to find where we can save power while keeping the chips below 70°C.</p></div></article>
+</div></section>
+<footer><span>Conrad Challenge &nbsp; 2026–27</span></footer></main>
+<script src="/study/frames.js" defer></script>
+<script src="/team/background.js" defer></script>
+</body></html>
