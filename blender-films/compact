@@ -1,0 +1,5 @@
+for pair in heat:plate water:liquid air:air; do 
+ src=${pair%:*}; dst=${pair#*:}
+ until test -s frames/${src}041.jpg;do sleep 2;done
+ ffmpeg -loglevel error -y -framerate 24 -i frames/$src%03d.jpg -vf 'scale=896:504,hqdn3d=10:8:9:7,format=yuv420p' -threads 3 -c:v libx264 -g 12 -bf 0 -b:v 1100k -maxrate 1400k -bufsize 500k -movflags faststart repo/website/public/study/$dst.mp4
+done
