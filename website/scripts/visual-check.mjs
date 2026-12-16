@@ -1,5 +1,5 @@
-// Browser checks for the home page: Heat film scroll sync, reverse scroll, playback,
-// grain, layout overflow and console errors, plus screenshots for visual review.
+// Browser checks for the home page: Heat film scroll sync both ways, scroll-only UI,
+// fixed grain, layout overflow and console errors, plus screenshots for visual review.
 //
 //   npm run build && npx vite preview --port 4173 &
 //   node scripts/visual-check.mjs [url] [outDir]
@@ -63,34 +63,17 @@ for (const [name, opts] of Object.entries(viewports)) {
       await page.screenshot({ path: `${out}/${name}-1-heat-${t}.png` })
   }
 
-  // Grain slider drives the overlay opacity.
-  const grain = await page.evaluate(() => {
-    const g = document.querySelector('#grain'), c = document.querySelector('#heat canvas'), r = []
-    for (const x of [0, 100, 26]) { g.value = x; g.dispatchEvent(new Event('input', { bubbles: true })); r.push(+getComputedStyle(c).opacity) }
-    return r
-  })
-  check(grain[0] === 0 && grain[1] > grain[2] && grain[2] > 0, `${name}: grain slider 0/100/26 -> ${grain.join(' / ')}`)
+  // Scroll is the only control: no player UI, and the grain stays at its fixed look.
+  const ui = await page.evaluate(() => [
+    document.querySelectorAll('#heat button, #heat input').length,
+    +getComputedStyle(document.querySelector('#heat canvas')).opacity,
+  ])
+  check(ui[0] === 0 && ui[1] > 0 && ui[1] < 0.2, `${name}: scroll-only film (${ui[0]} controls), fixed grain opacity ${ui[1]}`)
 
-  // Playback: Play advances the film and the page together; Pause stops both.
-  await heatAt(page, 0.1)
-  const before = await page.evaluate(() => [scrollY, document.querySelector('#heat video').currentTime])
-  await page.click('#play')
-  await page.waitForTimeout(1500)
-  const during = await page.evaluate(() => [scrollY, document.querySelector('#heat video').currentTime, document.querySelector('#play').textContent])
-  check(during[0] > before[0] && during[1] > before[1] && during[2] === 'Pause', `${name}: play scrolls ${Math.round(during[0] - before[0])}px and advances ${(during[1] - before[1]).toFixed(2)}s`)
-  await page.click('#play')
-  await page.waitForTimeout(300)
-  const paused = await page.evaluate(() => [scrollY, document.querySelector('#heat video').paused, document.querySelector('#play').textContent])
-  await page.waitForTimeout(400)
-  const still = await page.evaluate(() => scrollY)
-  check(paused[1] && paused[2] === 'Play' && still === paused[0], `${name}: pause stops the film and the scroll`)
-
-  // Play to the end lands on the last frame with the outro shown.
-  await page.evaluate(() => { const s = document.querySelector('#seek'); s.value = 940; s.dispatchEvent(new Event('input', { bubbles: true })) })
-  await page.click('#play')
-  await page.waitForFunction(() => document.querySelector('#play').textContent === 'Play', null, { timeout: 8000 }).catch(() => {})
+  // Scrolled to the end, the last frame and the outro line show.
+  await heatAt(page, 1)
   const end = await page.evaluate(() => [document.querySelector('#heat video').currentTime, +getComputedStyle(document.querySelector('#outro')).opacity])
-  check(frameOf(end[0]) >= FRAMES - 2 && end[1] > 0.95, `${name}: playback ends on frame ${frameOf(end[0])}, outro opacity ${end[1]}`)
+  check(frameOf(end[0]) === FRAMES - 1 && end[1] > 0.95, `${name}: end of scroll shows frame ${frameOf(end[0])}, outro opacity ${end[1]}`)
 
   // The other sections and their films still load and render.
   for (const id of ['air', 'water']) {

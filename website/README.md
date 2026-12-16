@@ -15,7 +15,7 @@ Node 20 or newer. `npm run dev` and `npm run build` first regenerate `src/data/t
 
 ## Browser checks
 
-`npm run check -- http://localhost:4173/ visual-check` runs Playwright against a running build (`npx vite preview`, or `npx wrangler dev` to include the Worker). It checks that the Heat film follows the scroll in both directions, Play/Pause, the grain slider, the Air and Liquid films, the calculators, horizontal overflow and console errors at desktop, laptop, phone and phone-landscape sizes, and saves screenshots to `visual-check/` for review. It needs Google Chrome (`npx playwright install chrome`), because Chromium can't decode the MP4 films.
+`npm run check -- http://localhost:4173/ visual-check` runs Playwright against a running build (`npx vite preview`, or `npx wrangler dev` to include the Worker). It checks that the Heat film follows the scroll in both directions with no player controls, the fixed grain, the Air and Liquid films, the calculators, horizontal overflow and console errors at desktop, laptop, phone and phone-landscape sizes, and saves screenshots to `visual-check/` for review. It needs Google Chrome (`npx playwright install chrome`), because Chromium can't decode the MP4 films.
 
 ## Where things live
 
