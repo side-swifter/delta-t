@@ -55,26 +55,14 @@ main aside .liquid{position:relative}
  header span{display:none}
 }
 @media(prefers-reduced-motion:reduce){section,main aside .fan{position:relative}}
-
-.still,.studio{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.studio{transition:opacity .55s;opacity:0}
-.studio.ready{opacity:1}
-.fan span,.fan h2{z-index:2}
-.fan:after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,#0005,transparent 43%,#0008)}
-section h2,.fan h2,#water .copy h2{letter-spacing:-.055em}
-@media(prefers-reduced-motion:no-preference){
-  .reveal{animation:lift .95s cubic-bezier(.18,.76,.22,1) both}
-  @keyframes lift{from{clip-path:inset(0 0 100%);translate:0 22px}to{clip-path:inset(-15%);translate:0 0}}
-}
-section:after{background:linear-gradient(#0007,transparent 32%,#0003 54%,#000d)}.fan:after{background:linear-gradient(150deg,#0009,transparent 45%,#000a)}
 </style>
 <header id=top><a href="#top"><img src=/study/logo.webp alt="Delta-T"><span>Hybrid cooling research</span></a><nav><a href="team.html">Team</a><a href="#air">Air</a><a href="#water">Liquid</a><a href="rig.html">Explore rig ↗</a></nav></header>
 <main><div><h1>Delta–T</h1><p>How little power can we use to cool a server rack with air and liquid?</p></div>
-<figure><section><img class="still" src="/study/plate.webp" alt="Two hoses joined to a silver plate over parallel aluminum fins" fetchpriority="high"><figcaption><span>01 &nbsp; / &nbsp; Cold plate study</span><span>Concept render</span></figcaption><h2>Heat</h2><p>We start with the same 45 minutes of server activity. Then we change how the heat leaves.</p></section></figure>
+<figure><section><video playsinline muted preload="none" poster="/study/plate.webp" data-src="/study/plate.mp4" aria-label="Two hoses joined to a silver plate over parallel aluminum fins"></video><figcaption><span>01 &nbsp; / &nbsp; Cold plate study</span><span>Concept render</span></figcaption><h2>Heat</h2><p>We start with the same 45 minutes of server activity. Then we change how the heat leaves.</p></section></figure>
 <article class=intro><div>Experimental design &nbsp; / &nbsp; Four blocks</div><p>Two aluminum blocks shed heat through fins. Two transfer it to circulating liquid. Both paths cost power.</p></article>
-<aside id=air><div class=fan><img class="still" src="/study/air.webp" alt="Curved fan blades above aluminum fins" loading="lazy"><h2>Air</h2><span>02 &nbsp; / &nbsp; Rotor study · Concept render</span></div></aside>
+<aside id=air><div class=fan><video playsinline muted preload="none" data-poster="/study/air.webp" data-src="/study/air.mp4" aria-label="Curved fan blades above aluminum fins"></video><h2>Air</h2><span>02 &nbsp; / &nbsp; Rotor study · Concept render</span></div></aside>
 <article class=power><div><h2 id=w aria-live=polite></h2>of full fan power</div><div><p>Slow the fan by a fifth and its power draw nearly halves.</p><label for=speed>Fan speed <output id=v></output></label><input id=speed type=range min=30 max=100 value=80><small>Power scales with speed cubed in this model. The pump and chiller still draw power of their own.</small></div></article>
-<aside class=loop id=water><div class=liquid><div class=detail><img class="still" src="/study/liquid.webp" alt="Machined nickel fitting at the inlet" loading="lazy"><span>03 &nbsp; / &nbsp; Inlet study · Concept render</span></div><div class=copy><h2>Liquid</h2><p>Cool the metal below the dew point and water can form on the hardware.</p><label for=temp>Room temperature <output id=t></output></label><input id=temp type=range min=16 max=36 value=24><label for=rh>Relative humidity <output id=h></output></label><input id=rh type=range min=15 max=95 value=60><small>Water starts to condense at <output id=dew></output>. Our model adds 2°C of clearance and respects the chiller’s 12°C minimum.</small><br><button id=reset>Reset conditions</button></div><div class=reading>Minimum coolant temperature<h2 id=floor aria-live=polite></h2><p id=why></p></div></div></aside>
+<aside class=loop id=water><div class=liquid><div class=detail><video playsinline muted preload="none" data-poster="/study/liquid.webp" data-src="/study/liquid.mp4" aria-label="Machined nickel fitting at the inlet"></video><span>03 &nbsp; / &nbsp; Inlet study · Concept render</span></div><div class=copy><h2>Liquid</h2><p>Cool the metal below the dew point and water can form on the hardware.</p><label for=temp>Room temperature <output id=t></output></label><input id=temp type=range min=16 max=36 value=24><label for=rh>Relative humidity <output id=h></output></label><input id=rh type=range min=15 max=95 value=60><small>Water starts to condense at <output id=dew></output>. Our model adds 2°C of clearance and respects the chiller’s 12°C minimum.</small><br><button id=reset>Reset conditions</button></div><div class=reading>Minimum coolant temperature<h2 id=floor aria-live=polite></h2><p id=why></p></div></div></aside>
 <article class=end><img src=/study/logo.webp alt="Delta-T"><div><p>Can the extra power spent pumping and chilling water be offset by slowing the fans?</p><small>That’s what the rig is being built to test. These interactive estimates are model outputs. Measurements will follow.</small><br><a href="https://github.com/side-swifter/delta-t">Explore the experiment ↗</a></div></article></main>
 <footer><a href="rig.html">Explore rig ↗</a><a href="#top">Back to top ↑</a></footer>
 <script>
@@ -84,4 +72,4 @@ function update(){
 let a=val('temp'),b=val('rh'),r=val('speed'),g=Math.log(b/100)+17.62*a/(243.12+a),d=243.12*g/(17.62-g);
 put('v',r+'%');put('w',((r/100)**3*100).toFixed(1)+'%');put('t',a+'°C');put('h',b+'%');put('dew',d.toFixed(1)+'°C');put('floor',Math.max(12,d+2).toFixed(1)+'°C');put('why',d+2>12?'Humidity sets the limit. Drier air would let us run colder.':'The chiller sets the limit. Drier air won’t lower it further.')}
 document.oninput=update;$('reset').onclick=()=>{$('temp').value=24;$('rh').value=60;update()};update()
-</script><script type="module" src="/src/studio.js"></script></html>
+</script><script defer src="/study/motion.js?v=2"></script></html>
