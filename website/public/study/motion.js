@@ -14,11 +14,13 @@
         observer.observe(video);
       }
     }
-    const film = window.FilmFrames?.touch && !reduce.matches
+    // data-still: show the sharp poster render only, until a full-quality film exists.
+    const still = video.hasAttribute('data-still');
+    const film = !still && window.FilmFrames?.touch && !reduce.matches
       ? FilmFrames.create(video, {dir: video.dataset.frames, count: +video.dataset.count}) : null;
     const track = video.closest('figure,aside');
     const frame = track.firstElementChild;
-    const scene = {video, film, track, frame, title: frame.querySelector('h2'), target:0};
+    const scene = {video, film, still, track, frame, title: frame.querySelector('h2'), target:0};
     function seek() {
       if (film) return film.show(Math.round(scene.target*24));
       if (!video.seeking && video.readyState >= 1 && Math.abs(video.currentTime-scene.target) > .018)
@@ -40,14 +42,14 @@
       const {video,frame,title,track} = scene;
       const {top,bottom,height} = bounds[i];
       if (bottom < -h || top > 2.5*h) return;
-      if (!scene.film && !video.hasAttribute('src')) {
+      if (!scene.still && !scene.film && !video.hasAttribute('src')) {
         video.preload = 'auto';
         video.src = video.dataset.src;
       }
       const split = track.id === 'water';
       const progress = clamp((.65*h-top)/(split ? 1.15*h : height-.35*h));
       scene.target = Math.round(41*progress)/24;
-      scene.seek();
+      if (!scene.still) scene.seek();
       const reveal = ease((h-top)/(.68*h));
       if (!split) {
         const edge = (1-reveal)*(10);

@@ -26,6 +26,7 @@ window.FilmFrames = (() => {
     video.before(canvas)
     video.style.display = 'none'
     const ctx = canvas.getContext('2d')
+    ctx.imageSmoothingQuality = 'high'
     let dir = opts.dir, focus = opts.focus, images = [], index = 0, drawn = -1, started = false, w = 0, h = 0
 
     function nearest(i) {
@@ -48,7 +49,7 @@ window.FilmFrames = (() => {
     function size() {
       const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1)
       const nw = Math.round(r.width * dpr), nh = Math.round(r.height * dpr)
-      if (nw && nh && (nw !== w || nh !== h)) { canvas.width = w = nw; canvas.height = h = nh; draw(true) }
+      if (nw && nh && (nw !== w || nh !== h)) { canvas.width = w = nw; canvas.height = h = nh; ctx.imageSmoothingQuality = 'high'; draw(true) }
     }
     function load() {
       if (started) return

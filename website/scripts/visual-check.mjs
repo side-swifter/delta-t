@@ -59,7 +59,8 @@ for (const [name, opts] of Object.entries(viewports)) {
   await page.screenshot({ path: `${out}/${name}-0-top.png` })
 
   const mode = await page.evaluate(() => [document.querySelectorAll('canvas.film').length, performance.getEntriesByType('resource').filter(r => r.name.endsWith('.mp4')).length])
-  check(opts.hasTouch ? mode[0] === 3 && mode[1] === 0 : mode[0] === 0, `${name}: ${opts.hasTouch ? 'touch draws frames on canvas, no video downloads' : 'desktop scrubs video'} (${mode.join(', ')})`)
+  const films = await page.evaluate(() => document.querySelectorAll('#heat video, aside video:not([data-still])').length)
+  check(opts.hasTouch ? mode[0] === films && mode[1] === 0 : mode[0] === 0, `${name}: ${opts.hasTouch ? 'touch draws frames on canvas, no video downloads' : 'desktop scrubs video'} (${mode.join(', ')})`)
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   check(overflow <= 0, `${name}: no horizontal overflow (${overflow}px)`)
 
@@ -89,8 +90,16 @@ for (const [name, opts] of Object.entries(viewports)) {
     await page.evaluate(id => document.getElementById(id).scrollIntoView({ behavior: 'instant' }), id)
     await page.evaluate(() => scrollBy(0, innerHeight * 0.4))
     await page.waitForTimeout(900)
-    const ok = await page.evaluate(id => { const c = document.querySelector(`#${id} canvas.film`); return c ? c.dataset.frame !== undefined : document.querySelector(`#${id} video`).readyState >= 2 }, id)
-    check(ok, `${name}: ${id} film loaded`)
+    const ok = await page.evaluate(async id => {
+      const v = document.querySelector(`#${id} video`), c = document.querySelector(`#${id} canvas.film`)
+      // data-still sections show only the sharp poster render.
+      if (v.hasAttribute('data-still')) {
+        if (!v.poster || v.hasAttribute('src')) return false
+        const img = new Image(); img.src = v.poster; await img.decode(); return img.naturalWidth >= 1500
+      }
+      return c ? c.dataset.frame !== undefined : v.readyState >= 2
+    }, id)
+    check(ok, `${name}: ${id} render shown`)
     await page.screenshot({ path: `${out}/${name}-2-${id}.png` })
   }
   await page.evaluate(() => document.querySelector('.end').scrollIntoView({ behavior: 'instant', block: 'end' }))
@@ -107,6 +116,8 @@ for (const [name, opts] of Object.entries(viewports)) {
   })
   check(calc[0] === '51.2%' && calc[1] === '28.2°C', `${name}: calculators (${calc.join(', ')})`)
 
+  const links = await page.evaluate(() => [...document.querySelectorAll('a')].map(a => a.getAttribute('href')).filter(h => /github|rig\.html/.test(h)))
+  check(links.length === 0, `${name}: no GitHub or rig links${links.length ? ' — ' + links.join(' ') : ''}`)
   check(errors.length === 0, `${name}: no console errors${errors.length ? ' — ' + errors.join(' | ') : ''}`)
   await page.close()
 }
