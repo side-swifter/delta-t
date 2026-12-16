@@ -14,7 +14,7 @@ main .liquid{display:grid;grid-template-columns:52% 48%;gap:0;align-items:stretc
 .detail span{z-index:1}.copy{padding:6vw var(--g)}#water .copy h2{font-size:10vw;margin:0 0 4vw}.reading{position:absolute;left:var(--g);bottom:5vw;width:44%}#water .reading h2{margin:1vw 0 2vw}.end{background:#c6d2db;grid-template-columns:30% 64%;align-items:center}.end img{width:70%;filter:brightness(.16)}
 @media(max-width:740px){.intro div{margin-bottom:32px}.fan{height:62svh}.fan img{object-position:30% center}.fan h2{font-size:40vw}.power h2{font-size:24vw}.power>div+div{margin-top:42px}main .liquid{display:flex;flex-direction:column}.detail{min-height:40svh}.copy{padding:10vw var(--g) 0}#water .copy h2{font-size:20vw}#water p{margin:0}.reading{position:static;width:100%;padding:12vw var(--g)}.end img{width:20%;margin-bottom:30px}}
 nav{gap:clamp(12px,2vw,42px)}
-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+video,canvas.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 main aside .fan,main aside .liquid{position:sticky;top:0}
 main aside .fan{height:100svh}
 .detail{min-height:100svh}.detail video{filter:brightness(.78)}
@@ -60,7 +60,7 @@ main aside .liquid{position:relative}
 html.motion #heat{height:310svh}
 #heat section{height:100svh}
 #heat section:after{background:linear-gradient(#04080f95,transparent 25%,transparent 45%,#030810df 93%);pointer-events:none}
-#heat canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:soft-light;opacity:.078;pointer-events:none}
+#heat canvas.grain{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:soft-light;opacity:.078;pointer-events:none}
 #heat h2,#heat p,#outro{bottom:max(15svh,82px)}
 #heat h2{font-size:min(19vw,32svh);right:auto}
 #outro{position:absolute;z-index:1;left:var(--g);font-size:min(10vw,16svh);letter-spacing:-.075em;line-height:.94;opacity:0}
@@ -70,12 +70,12 @@ html.motion #heat{height:310svh}
 </style>
 <header id=top><a href="#top"><img src=/study/logo.webp alt="Delta-T"><span>Hybrid cooling research</span></a><nav><a href="team.html">Team</a><a href="#air">Air</a><a href="#water">Liquid</a><a href="rig.html">Explore rig ↗</a></nav></header>
 <main><div><h1>Delta–T</h1><p>How little power can we use to cool a server rack with air and liquid?</p></div>
-<figure id="heat"><section><video playsinline muted preload="none" poster="/study/heat-poster.webp" data-src="/study/heat-v3.mp4" aria-label="Two hoses joined to a silver plate over parallel aluminum fins"></video><canvas width="800" height="500" aria-hidden="true"></canvas><figcaption><span>01 &nbsp; / &nbsp; Cold plate study</span><span>Concept render</span></figcaption><h2>Heat</h2><p>We replay the same 45 minutes of server activity. Then we change how the heat leaves.</p>
+<figure id="heat"><section><video playsinline muted preload="none" poster="/study/heat-poster.webp" data-src="/study/heat-v3.mp4" aria-label="Two hoses joined to a silver plate over parallel aluminum fins"></video><canvas class="grain" width="800" height="500" aria-hidden="true"></canvas><figcaption><span>01 &nbsp; / &nbsp; Cold plate study</span><span>Concept render</span></figcaption><h2>Heat</h2><p>We replay the same 45 minutes of server activity. Then we change how the heat leaves.</p>
 <span id="outro">Into the<br>liquid loop.</span></section></figure>
 <article class=intro><div>Experimental design &nbsp; / &nbsp; Four blocks</div><p>Two aluminum blocks shed heat through fins. Two transfer it to circulating liquid. Both paths cost power.</p></article>
-<aside id=air><div class=fan><video playsinline muted preload="none" data-poster="/study/air.webp" data-src="/study/air.mp4" aria-label="Curved fan blades above aluminum fins"></video><h2>Air</h2><span>02 &nbsp; / &nbsp; Rotor study · Concept render</span></div></aside>
+<aside id=air><div class=fan><video playsinline muted preload="none" data-poster="/study/air.webp" data-src="/study/air.mp4" data-frames="/study/frames/air/" data-count="42" aria-label="Curved fan blades above aluminum fins"></video><h2>Air</h2><span>02 &nbsp; / &nbsp; Rotor study · Concept render</span></div></aside>
 <article class=power><div><h2 id=w aria-live=polite></h2>of full fan power</div><div><p>Slow the fan by a fifth and its power draw nearly halves.</p><label for=speed>Fan speed <output id=v></output></label><input id=speed type=range min=30 max=100 value=80><small>Power scales with speed cubed in this model. The pump and chiller still draw power of their own.</small></div></article>
-<aside class=loop id=water><div class=liquid><div class=detail><video playsinline muted preload="none" data-poster="/study/liquid.webp" data-src="/study/liquid.mp4" aria-label="Machined nickel fitting at the inlet"></video><span>03 &nbsp; / &nbsp; Inlet study · Concept render</span></div><div class=copy><h2>Liquid</h2><p>Cool the metal below the dew point and water can form on the hardware.</p><label for=temp>Room temperature <output id=t></output></label><input id=temp type=range min=16 max=36 value=24><label for=rh>Relative humidity <output id=h></output></label><input id=rh type=range min=15 max=95 value=60><small>Water starts to condense at <output id=dew></output>. Our model adds 2°C of clearance and respects the chiller’s 12°C minimum.</small><br><button id=reset>Reset conditions</button></div><div class=reading>Minimum coolant temperature<h2 id=floor aria-live=polite></h2><p id=why></p></div></div></aside>
+<aside class=loop id=water><div class=liquid><div class=detail><video playsinline muted preload="none" data-poster="/study/liquid.webp" data-src="/study/liquid.mp4" data-frames="/study/frames/liquid/" data-count="42" aria-label="Machined nickel fitting at the inlet"></video><span>03 &nbsp; / &nbsp; Inlet study · Concept render</span></div><div class=copy><h2>Liquid</h2><p>Cool the metal below the dew point and water can form on the hardware.</p><label for=temp>Room temperature <output id=t></output></label><input id=temp type=range min=16 max=36 value=24><label for=rh>Relative humidity <output id=h></output></label><input id=rh type=range min=15 max=95 value=60><small>Water starts to condense at <output id=dew></output>. Our model adds 2°C of clearance and respects the chiller’s 12°C minimum.</small><br><button id=reset>Reset conditions</button></div><div class=reading>Minimum coolant temperature<h2 id=floor aria-live=polite></h2><p id=why></p></div></div></aside>
 <article class=end><img src=/study/logo.webp alt="Delta-T"><div><p>Can the extra power spent pumping and chilling water be offset by slowing the fans?</p><small>That’s what the rig is being built to test. These interactive estimates are model outputs. Measurements will follow.</small><br><a href="https://github.com/side-swifter/delta-t">Explore the experiment ↗</a></div></article></main>
 <footer><a href="rig.html">Explore rig ↗</a><a href="#top">Back to top ↑</a></footer>
 <script>
@@ -85,4 +85,4 @@ function update(){
 let a=val('temp'),b=val('rh'),r=val('speed'),g=Math.log(b/100)+17.62*a/(243.12+a),d=243.12*g/(17.62-g);
 put('v',r+'%');put('w',((r/100)**3*100).toFixed(1)+'%');put('t',a+'°C');put('h',b+'%');put('dew',d.toFixed(1)+'°C');put('floor',Math.max(12,d+2).toFixed(1)+'°C');put('why',d+2>12?'Humidity sets the limit. Drier air would let us run colder.':'The chiller sets the limit. Drier air won’t lower it further.')}
 document.oninput=update;$('reset').onclick=()=>{$('temp').value=24;$('rh').value=60;update()};update()
-</script><script defer src="/study/motion.js?v=3"></script><script defer src="/study/heat.js"></script></html>
+</script><script defer src="/study/frames.js?v=1"></script><script defer src="/study/motion.js?v=4"></script><script defer src="/study/heat.js?v=4"></script></html>

@@ -3,7 +3,7 @@
  const root=document.querySelector('#heat'), frame=root.querySelector('section')
  const q=s=>frame.querySelector(s), v=q('video')
  // Fixed film grain over the render.
- const c=q('canvas'),ctx=c.getContext('2d'),data=ctx.createImageData(c.width,c.height)
+ const c=q('canvas.grain'),ctx=c.getContext('2d'),data=ctx.createImageData(c.width,c.height)
  for(let i=0;i<data.data.length;i+=4){const n=Math.random()*255;data.data.set([n,n,n,255],i)}
  ctx.putImageData(data,0,0)
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
@@ -16,7 +16,13 @@
  const frameAt=t=>Math.round(clamp(t)*LAST)
  const shown=()=>Math.min(LAST,Math.floor(v.currentTime*FPS+1e-3))
  let goal=0,queued=false
+ // Touch screens draw still frames on a canvas (see frames.js); desktop scrubs the video.
+ const portrait=()=>innerWidth<innerHeight
+ const set=()=>portrait()?['/study/frames/heat-portrait/',.5]:['/study/frames/heat/',undefined]
+ const film=window.FilmFrames?.touch&&!reduce.matches?FilmFrames.create(v,{dir:set()[0],focus:set()[1],count:LAST+1}):null
+ if(film)addEventListener('resize',()=>film.use(...set()),{passive:true})
  function load(){
+   if(film)return
    if(!v.hasAttribute('src')){v.preload='auto';v.src=v.dataset.src}
  }
  function show(t){
@@ -29,6 +35,7 @@
    q('#outro').style.transform=reduce.matches?'none':'translateY('+((1-b)*45)+'px)'
  }
  function sync(){
+   if(film)return film.show(frameAt(goal))
    if(v.seeking||v.readyState<1)return
    const n=frameAt(goal)
    if(n!==shown()||v.currentTime>=v.duration)v.currentTime=(n+.5)/FPS

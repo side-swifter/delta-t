@@ -33,11 +33,18 @@ async function heatAt(page, t) {
     scrollTo({ top: top + t * (root.offsetHeight - frame.offsetHeight), behavior: 'instant' })
   }, t)
   await page.waitForFunction(() => {
+    if (document.querySelector('#heat canvas.film')) return true
     const v = document.querySelector('#heat video')
     return v.readyState >= 2 && !v.seeking
   }, null, { timeout: 15000 })
-  await page.waitForTimeout(250)
-  return page.evaluate(() => document.querySelector('#heat video').currentTime)
+  await page.waitForTimeout(1200)
+  return page.evaluate(filmTime)
+}
+// Touch screens draw still frames on a canvas (frames.js); desktop scrubs the <video>.
+// Either way, report the frame on screen as a film time in seconds.
+const filmTime = (sel = '#heat') => {
+  const c = document.querySelector(sel + ' canvas.film')
+  return c ? (+c.dataset.frame + 0.5) / 24 : document.querySelector(sel + ' video').currentTime
 }
 const frameOf = s => Math.floor(s * FPS)
 
@@ -51,6 +58,8 @@ for (const [name, opts] of Object.entries(viewports)) {
   await page.waitForTimeout(400)
   await page.screenshot({ path: `${out}/${name}-0-top.png` })
 
+  const mode = await page.evaluate(() => [document.querySelectorAll('canvas.film').length, performance.getEntriesByType('resource').filter(r => r.name.endsWith('.mp4')).length])
+  check(opts.hasTouch ? mode[0] === 3 && mode[1] === 0 : mode[0] === 0, `${name}: ${opts.hasTouch ? 'touch draws frames on canvas, no video downloads' : 'desktop scrubs video'} (${mode.join(', ')})`)
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   check(overflow <= 0, `${name}: no horizontal overflow (${overflow}px)`)
 
@@ -66,13 +75,13 @@ for (const [name, opts] of Object.entries(viewports)) {
   // Scroll is the only control: no player UI, and the grain stays at its fixed look.
   const ui = await page.evaluate(() => [
     document.querySelectorAll('#heat button, #heat input').length,
-    +getComputedStyle(document.querySelector('#heat canvas')).opacity,
+    +getComputedStyle(document.querySelector('#heat canvas.grain')).opacity,
   ])
   check(ui[0] === 0 && ui[1] > 0 && ui[1] < 0.2, `${name}: scroll-only film (${ui[0]} controls), fixed grain opacity ${ui[1]}`)
 
   // Scrolled to the end, the last frame and the outro line show.
   await heatAt(page, 1)
-  const end = await page.evaluate(() => [document.querySelector('#heat video').currentTime, +getComputedStyle(document.querySelector('#outro')).opacity])
+  const end = await page.evaluate(() => [document.querySelector('#heat canvas.film') ? (+document.querySelector('#heat canvas.film').dataset.frame + .5) / 24 : document.querySelector('#heat video').currentTime, +getComputedStyle(document.querySelector('#outro')).opacity])
   check(frameOf(end[0]) === FRAMES - 1 && end[1] > 0.95, `${name}: end of scroll shows frame ${frameOf(end[0])}, outro opacity ${end[1]}`)
 
   // The other sections and their films still load and render.
@@ -80,7 +89,7 @@ for (const [name, opts] of Object.entries(viewports)) {
     await page.evaluate(id => document.getElementById(id).scrollIntoView({ behavior: 'instant' }), id)
     await page.evaluate(() => scrollBy(0, innerHeight * 0.4))
     await page.waitForTimeout(900)
-    const ok = await page.evaluate(id => { const v = document.querySelector(`#${id} video`); return v.readyState >= 2 }, id)
+    const ok = await page.evaluate(id => { const c = document.querySelector(`#${id} canvas.film`); return c ? c.dataset.frame !== undefined : document.querySelector(`#${id} video`).readyState >= 2 }, id)
     check(ok, `${name}: ${id} film loaded`)
     await page.screenshot({ path: `${out}/${name}-2-${id}.png` })
   }

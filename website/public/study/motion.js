@@ -14,10 +14,13 @@
         observer.observe(video);
       }
     }
+    const film = window.FilmFrames?.touch && !reduce.matches
+      ? FilmFrames.create(video, {dir: video.dataset.frames, count: +video.dataset.count}) : null;
     const track = video.closest('figure,aside');
     const frame = track.firstElementChild;
-    const scene = {video, track, frame, title: frame.querySelector('h2'), target:0};
+    const scene = {video, film, track, frame, title: frame.querySelector('h2'), target:0};
     function seek() {
+      if (film) return film.show(Math.round(scene.target*24));
       if (!video.seeking && video.readyState >= 1 && Math.abs(video.currentTime-scene.target) > .018)
         video.currentTime = scene.target;
     }
@@ -37,7 +40,7 @@
       const {video,frame,title,track} = scene;
       const {top,bottom,height} = bounds[i];
       if (bottom < -h || top > 2.5*h) return;
-      if (!video.hasAttribute('src')) {
+      if (!scene.film && !video.hasAttribute('src')) {
         video.preload = 'auto';
         video.src = video.dataset.src;
       }

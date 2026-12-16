@@ -13,6 +13,17 @@ npm run build    # outputs website/dist
 
 Node 20 or newer. `npm run dev` and `npm run build` first regenerate `src/data/trace.json` from `../data/workload_trace_standard.csv`, so the hero panel always replays the repo's real server trace.
 
+## Scroll films on phones
+
+Desktop scrubs the MP4 films (`public/study/*.mp4`). Phones and tablets draw still frames on a canvas instead (`public/study/frames.js`), because iOS won't load video in Low Power Mode and often won't paint a seek on a paused video. The frames in `public/study/frames/` are exported from the same MP4s. If a film changes, re-export them, for example:
+
+```sh
+ffmpeg -i public/study/heat-v3.mp4 -vf "crop=600:900:372:0" -c:v libwebp -quality 72 public/study/frames/heat-portrait/%02d.webp
+ffmpeg -i public/study/heat-v3.mp4 -vf scale=960:540 -c:v libwebp -quality 72 public/study/frames/heat/%02d.webp
+ffmpeg -i public/study/air.mp4 -c:v libwebp -quality 72 public/study/frames/air/%02d.webp
+ffmpeg -i public/study/liquid.mp4 -c:v libwebp -quality 72 public/study/frames/liquid/%02d.webp
+```
+
 ## Browser checks
 
 `npm run check -- http://localhost:4173/ visual-check` runs Playwright against a running build (`npx vite preview`, or `npx wrangler dev` to include the Worker). It checks that the Heat film follows the scroll in both directions with no player controls, the fixed grain, the Air and Liquid films, the calculators, horizontal overflow and console errors at desktop, laptop, phone and phone-landscape sizes, and saves screenshots to `visual-check/` for review. It needs Google Chrome (`npx playwright install chrome`), because Chromium can't decode the MP4 films.
