@@ -7,3 +7,4 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 .DS_Store
+/website/public/study/heat-v3.mp4

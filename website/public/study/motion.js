@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => { x = clamp(x); return x*x*(3-2*x); };
-  const scenes = Array.from(document.querySelectorAll('video'), video => {
+  const scenes = Array.from(document.querySelectorAll('aside video'), video => {
     if (video.dataset.poster) {
       const load = () => { video.poster = video.dataset.poster; };
       if (!("IntersectionObserver" in window)) load();
@@ -47,7 +47,7 @@
       scene.seek();
       const reveal = ease((h-top)/(.68*h));
       if (!split) {
-        const edge = (1-reveal)*(i===1 ? 10 : 4);
+        const edge = (1-reveal)*(10);
         frame.style.clipPath = 'inset(0 '+edge+'%)';
       }
       title.style.transform = 'translateY('+((1-reveal)*22)+'%)';

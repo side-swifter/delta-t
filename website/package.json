@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "trace": "node scripts/build-trace.mjs",
+    "trace": "node scripts/heat.mjs && node scripts/build-trace.mjs",
     "dev": "npm run trace && vite",
     "build": "npm run trace && tsc --noEmit && vite build",
     "preview": "vite preview",
