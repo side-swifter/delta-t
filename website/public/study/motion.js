@@ -16,15 +16,23 @@
     }
     // data-still: show the sharp poster render only, until a full-quality film exists.
     const still = video.hasAttribute('data-still');
+    // Phones draw still frames (frames.js). data-frames-portrait is a native-resolution
+    // crop for portrait screens; data-frames is the full frame.
+    const set = () => innerWidth < innerHeight && video.dataset.framesPortrait
+      ? [video.dataset.framesPortrait, .5] : [video.dataset.frames, undefined];
+    const count = +video.dataset.count || 42;
     const film = !still && window.FilmFrames?.touch && !reduce.matches
-      ? FilmFrames.create(video, {dir: video.dataset.frames, count: +video.dataset.count}) : null;
+      ? FilmFrames.create(video, {dir: set()[0], focus: set()[1], count}) : null;
+    if (film) addEventListener('resize', () => film.use(...set()), {passive:true});
     const track = video.closest('figure,aside');
     const frame = track.firstElementChild;
-    const scene = {video, film, still, track, frame, title: frame.querySelector('h2'), target:0};
+    const scene = {video, film, still, track, frame, title: frame.querySelector('h2'), last: count-1, n:0};
+    // Seek to the middle of a frame and skip seeks that would show the same frame again.
     function seek() {
-      if (film) return film.show(Math.round(scene.target*24));
-      if (!video.seeking && video.readyState >= 1 && Math.abs(video.currentTime-scene.target) > .018)
-        video.currentTime = scene.target;
+      if (film) return film.show(scene.n);
+      const shown = Math.min(scene.last, Math.floor(video.currentTime*24+1e-3));
+      if (!video.seeking && video.readyState >= 1 && (shown !== scene.n || video.currentTime >= video.duration))
+        video.currentTime = (scene.n+.5)/24;
     }
     video.addEventListener('loadedmetadata',seek);
     video.addEventListener('seeked',seek);
@@ -48,7 +56,7 @@
       }
       const split = track.id === 'water';
       const progress = clamp((.65*h-top)/(split ? 1.15*h : height-.35*h));
-      scene.target = Math.round(41*progress)/24;
+      scene.n = Math.round(scene.last*progress);
       if (!scene.still) scene.seek();
       const reveal = ease((h-top)/(.68*h));
       if (!split) {

@@ -15,13 +15,11 @@ Node 20 or newer. `npm run dev` and `npm run build` first regenerate `src/data/t
 
 ## Scroll films on phones
 
-Desktop scrubs the MP4 films (`public/study/*.mp4`). Phones and tablets draw still frames on a canvas instead (`public/study/frames.js`), because iOS won't load video in Low Power Mode and often won't paint a seek on a paused video. The frames in `public/study/frames/` are exported from the same MP4s. If a film changes, re-export them, for example:
+Desktop scrubs the MP4 films (`public/study/*.mp4`). Phones and tablets draw still frames on a canvas instead (`public/study/frames.js`), because iOS won't load video in Low Power Mode and often won't paint a seek on a paused video. The frames in `public/study/frames/` are exported from the same MP4s. The Air and Liquid films (`air-v2`, `liquid-v2`) are re-rendered from the original Blender scenes in `../blender-films` at Heat V3's settings (1600x900, 90 frames): `../blender-films/web/films.py` renders them and `../blender-films/web/grade.sh` grades, encodes and exports their posters and phone frames. The Heat phone frames come from `heat-v3.mp4`:
 
 ```sh
 ffmpeg -i public/study/heat-v3.mp4 -vf "crop=600:900:372:0" -c:v libwebp -quality 72 public/study/frames/heat-portrait/%02d.webp
-ffmpeg -i public/study/heat-v3.mp4 -vf scale=960:540 -c:v libwebp -quality 72 public/study/frames/heat/%02d.webp
-ffmpeg -i public/study/air.mp4 -c:v libwebp -quality 72 public/study/frames/air/%02d.webp
-ffmpeg -i public/study/liquid.mp4 -c:v libwebp -quality 72 public/study/frames/liquid/%02d.webp
+ffmpeg -i public/study/heat-v3.mp4 -vf scale=1280:720 -c:v libwebp -quality 75 public/study/frames/heat-v2/%02d.webp
 ```
 
 ## Browser checks

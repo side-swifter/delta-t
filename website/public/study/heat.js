@@ -18,7 +18,7 @@
  let goal=0,queued=false
  // Touch screens draw still frames on a canvas (see frames.js); desktop scrubs the video.
  const portrait=()=>innerWidth<innerHeight
- const set=()=>portrait()?['/study/frames/heat-portrait/',.5]:['/study/frames/heat/',undefined]
+ const set=()=>portrait()?['/study/frames/heat-portrait/',.5]:['/study/frames/heat-v2/',undefined]
  const film=window.FilmFrames?.touch&&!reduce.matches?FilmFrames.create(v,{dir:set()[0],focus:set()[1],count:LAST+1}):null
  if(film)addEventListener('resize',()=>film.use(...set()),{passive:true})
  function load(){
